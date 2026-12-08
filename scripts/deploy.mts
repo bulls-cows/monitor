@@ -1,4 +1,3 @@
-import { rm } from "node:fs/promises";
 import {
   getConfigFromQiniuOSS,
   getMacFromQiniuOSS,
@@ -19,7 +18,7 @@ import {
   PATH_DIST,
 } from "#scripts/constants";
 
-const CDN_PATH_PREFIX = MODE === "production" ? "verybugs" : `verybugs-${MODE}`;
+const CDN_PATH_PREFIX = MODE === "production" ? "monitor" : `monitor-${MODE}`;
 async function deployFilesToCDN() {
   const config = getConfigFromQiniuOSS({});
   const mac = getMacFromQiniuOSS({
@@ -90,8 +89,6 @@ try {
   );
   process.exit(1);
 }
-
-await rm(PATH_DIST, { recursive: true, force: true });
 
 logInfo(`Deployed successfully for app: ${appName}`);
 

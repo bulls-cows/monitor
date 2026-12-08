@@ -68,11 +68,12 @@
     "deploy:tags": "git push --follow-tags origin main",
     "deploy:npm": "node ./scripts/deploy-npm.mts",
     "deploy:cdn": "cross-env NODE_ENV=production MODE=production node ./scripts/deploy.mts",
-    "deploy": "node --run deploy:tags && node --run deploy:npm && node --run deploy:cdn",
+    "deploy": "node --run deploy:tags && node --run deploy:npm && node --run deploy:cdn && node --run remove:dist",
     "docs:build": "typedoc",
     "docs:deploy": "node ./scripts/deploy-docs-gh-pages.mts",
     "docs:buildAndDeploy": "npm run lint && npm run docs:build && npm run docs:deploy",
-    "buildAndDeploy": "node --run build && node --run deploy"
+    "buildAndDeploy": "node --run build && node --run deploy",
+    "remove:dist": "node ./scripts/remove-dist.mts"
   },
   "keywords": [
     "bug report",
