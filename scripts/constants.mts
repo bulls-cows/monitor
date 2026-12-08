@@ -26,7 +26,7 @@ export const pkgVersion = pkg.version;
 export const buildDate = new Date().toISOString();
 export const buildYear = new Date(buildDate).getFullYear();
 export const FRONTEND_DOMAIN = isDev ? "http://127.0.0.1:9000" : "https://monitor.orzzone.com";
-export const BACKEND_DOMAIN = isDev ? "http://127.0.0.1:9000" : "https://www.orzzone.com";
+export const BACKEND_DOMAIN = isDev ? "http://127.0.0.1:9000" : "https://api.orzzone.com";
 
 export const QINIU_ACCESS_KEY = process.env.QINIU_ACCESS_KEY || "";
 export const QINIU_SECRET_KEY = process.env.QINIU_SECRET_KEY || "";
