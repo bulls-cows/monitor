@@ -1,6 +1,6 @@
 {
   "name": "better-monitor",
-  "homepage": "https://monitor.verysites.com",
+  "homepage": "https://monitor.orzzone.com",
   "version": "1.0.0",
   "description": "JS SDK used to report data to server for better website monitoring",
   "type": "module",

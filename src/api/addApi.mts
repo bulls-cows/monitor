@@ -59,8 +59,8 @@ export const addApi = (params: RequestItemAddApi): void => {
     return keyword.test(apiUrl);
   };
 
-  const selfBlackList = ["cdn.verysites.com"];
-  if (!location.href.includes("verysites.com") && selfBlackList.some(matchKeyword)) {
+  const selfBlackList = ["cdn.orzzone.com"];
+  if (!location.href.includes("orzzone.com") && selfBlackList.some(matchKeyword)) {
     return;
   }
 

@@ -30,11 +30,11 @@
 - 🔥 **埋点统计**：支持上报事件埋点查看统计信息
 - 🔥 **性能测量**：提供时间测量功能，方便追踪性能问题
 
-**注意**：该 SDK 需搭配后端服务使用。你可以参考项目文档自行实现后端服务，或者使用我们的[在线服务](https://monitor.verysites.com/)（适合**访问量不大**的站点）。
+**注意**：该 SDK 需搭配后端服务使用。你可以参考项目文档自行实现后端服务，或者使用我们的[在线服务](https://monitor.orzzone.com/)（适合**访问量不大**的站点）。
 
 ## 相关链接
 
-- [官方网站](https://monitor.verysites.com)
+- [官方网站](https://monitor.orzzone.com)
 - [API 文档](https://bulls-cows.github.io/monitor/)
 - [GitHub 仓库](https://github.com/bulls-cows/monitor)
 - [NPM 包](https://www.npmjs.com/package/better-monitor)
@@ -46,7 +46,7 @@
 ```html
 <script
   crossorigin="anonymous"
-  src="https://cdn.verysites.com/verybugs/better-monitor/better-monitor.min.js"
+  src="https://cdn.orzzone.com/monitor/better-monitor/better-monitor.min.js"
 ></script>
 ```
 
@@ -68,7 +68,7 @@ if ("BetterMonitor" in window) {
 <script
   crossorigin="anonymous"
   data-project-id="<你的项目ID>"
-  src="https://cdn.verysites.com/verybugs/better-monitor/better-monitor.min.js">
+  src="https://cdn.orzzone.com/monitor/better-monitor/better-monitor.min.js">
 </script>
 ```
 

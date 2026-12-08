@@ -91,7 +91,7 @@ export const addAction = (params: RequestItemAddAction, directly: boolean): void
   };
 
   const selfBlackList = ["better-monitor.min.js", "better-monitor.js"];
-  if (!location.href.includes("verysites.com") && selfBlackList.some(matchKeyword)) {
+  if (!location.href.includes("orzzone.com") && selfBlackList.some(matchKeyword)) {
     return;
   }
 
