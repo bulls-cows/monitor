@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.0.3](https://github.com/bulls-cows/monitor/compare/v1.0.2...v1.0.3) (2026-12-14)
+
+
+### Features
+
+* **api:** 支持按类型采集 XHR 请求体并在采集前过滤黑名单接口 ([19c31b9](https://github.com/bulls-cows/monitor/commit/19c31b97a27e585bb7996f391da3d8abfaa6a080))
+
+
+### Bug Fixes
+
+* **api:** 避免非 JSON 请求体触发 XHR 监控解析错误日志 ([6d490c1](https://github.com/bulls-cows/monitor/commit/6d490c1f2d229cb054f7cc609ecaf3feab1ff2a7))
+
 ### [1.0.2](https://github.com/bulls-cows/monitor/compare/v1.0.1...v1.0.2) (2026-12-08)
 
 ### [1.0.1](https://github.com/bulls-cows/monitor/compare/v1.0.0...v1.0.1) (2026-12-08)
