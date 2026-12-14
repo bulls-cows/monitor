@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/npm/l/better-monitor.svg" alt="License">
   </a>
   <a href="https://github.com/bulls-cows/monitor" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/github/stars/Yakima-Teng/better-monitor.svg?label=Star&color=yellow" alt="GitHub Stars">
+    <img src="https://img.shields.io/github/stars/bulls-cows/monitor.svg?label=Star&color=yellow" alt="GitHub Stars">
   </a>
   <a href="https://github.com/bulls-cows/monitor">
     <img src="https://img.shields.io/badge/dependencies-0-brightgreen.svg" alt="Zero Dependencies">
