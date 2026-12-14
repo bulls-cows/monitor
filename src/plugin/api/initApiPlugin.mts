@@ -3,6 +3,9 @@ import { parseSearchString } from "#utils/UrlUtils";
 import { getStore, getUserId } from "#utils/StoreUtils";
 import type { XMLHttpRequestMeta, XMLHttpRequestWithMeta } from "#types/index";
 
+// 对象、数组和字符串只检查开头，数字和字面量检查全文，跳过带数字前缀的协议报文。
+const jsonCandidate = /^(?:[{"[]|(?:true|false|null|-?\d[\d.eE+-]*)$)/;
+
 export const initApiPlugin = () => {
   const { api } = getStore();
 
@@ -55,12 +58,11 @@ export const initApiPlugin = () => {
       timeSend: Date.now(),
       body: {},
     };
-    if (typeof body === "string") {
+    if (typeof body === "string" && jsonCandidate.test(body.trim())) {
       try {
         tempObj.body = JSON.parse(body);
-      } catch (err: any) {
-        // eslint-disable-next-line no-console
-        console.log("JSON.parse(body) error:", err);
+      } catch {
+        // 格式不合法时保留默认空对象，不记录请求内容或解析异常。
       }
     }
     Object.assign(meta, tempObj);
