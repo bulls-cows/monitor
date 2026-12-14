@@ -7,18 +7,18 @@
   <a href="https://www.npmjs.com/package/better-monitor">
     <img src="https://img.shields.io/npm/v/better-monitor.svg" alt="Version">
   </a>
-  <a href="https://github.com/Yakima-Teng/better-monitor">
+  <a href="https://github.com/bulls-cows/monitor">
     <img src="https://img.shields.io/npm/l/better-monitor.svg" alt="License">
   </a>
-  <a href="https://github.com/Yakima-Teng/better-monitor" target="_blank" rel="noopener noreferrer">
+  <a href="https://github.com/bulls-cows/monitor" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/github/stars/Yakima-Teng/better-monitor.svg?label=Star&color=yellow" alt="GitHub Stars">
   </a>
-  <a href="https://github.com/Yakima-Teng/better-monitor">
+  <a href="https://github.com/bulls-cows/monitor">
     <img src="https://img.shields.io/badge/dependencies-0-brightgreen.svg" alt="Zero Dependencies">
   </a>
 </p>
 
-**better-monitor** 是一个**完全零依赖**的前端日志监控SDK，用于帮助开发者快速集成前端监控功能，SDK 代码已完全开源在 [GitHub](https://github.com/Yakima-Teng/better-monitor)（如有帮助，请 star 支持一下😎）。
+**better-monitor** 是一个**完全零依赖**的前端日志监控SDK，用于帮助开发者快速集成前端监控功能，SDK 代码已完全开源在 [GitHub](https://github.com/bulls-cows/monitor)（如有帮助，请 star 支持一下😎）。
 
 ## ✨ 核心优势
 
