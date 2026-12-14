@@ -41,6 +41,16 @@ export const addApis = async (): Promise<void> => {
   updateStore({ queuedApis: [] });
 };
 
+export const isApiBlacklisted = (apiUrl: string): boolean => {
+  if (!location.href.includes("orzzone.com") && apiUrl.includes("cdn.orzzone.com")) return true;
+  return getStore().blackList.some((keyword) => {
+    if (isString(keyword)) return apiUrl.includes(keyword);
+    // 避免带 g 或 y 的正则在连续请求之间共享 lastIndex。
+    const rule = keyword.global || keyword.sticky ? new RegExp(keyword) : keyword;
+    return rule.test(apiUrl);
+  });
+};
+
 /**
  * @apiAnalyze
  * 添加接口上报日志
@@ -49,25 +59,8 @@ export const addApis = async (): Promise<void> => {
  * @return {Promise<void>}
  */
 export const addApi = (params: RequestItemAddApi): void => {
-  const { blackList, queuedApis, sdk, fields } = getStore();
-  const { au: apiUrl } = params;
-
-  const matchKeyword = (keyword: string | RegExp): boolean => {
-    if (isString(keyword)) {
-      return apiUrl.includes(keyword);
-    }
-    return keyword.test(apiUrl);
-  };
-
-  const selfBlackList = ["cdn.orzzone.com"];
-  if (!location.href.includes("orzzone.com") && selfBlackList.some(matchKeyword)) {
-    return;
-  }
-
-  // 黑名单中的接口请求不需要进行上报
-  if (blackList.some(matchKeyword)) {
-    return;
-  }
+  if (isApiBlacklisted(params.au)) return;
+  const { queuedApis, sdk, fields } = getStore();
 
   // 获取 projectId
   const projectId = getProjectId();

@@ -138,7 +138,7 @@ export interface XMLHttpRequestMeta {
   apiUrl: string;
   params: Record<string, any>;
   timeSend: number;
-  body: Record<string, any>;
+  body: unknown;
   timeConsumed: number;
   total: string;
   responseURL: string;
@@ -149,7 +149,7 @@ export interface XMLHttpRequestMeta {
   clientTime: number;
 }
 export interface XMLHttpRequestWithMeta extends XMLHttpRequest {
-  meta: XMLHttpRequestMeta;
+  meta?: XMLHttpRequestMeta;
 }
 
 export interface BMResponseData<T = unknown> {
