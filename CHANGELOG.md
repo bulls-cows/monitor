@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.0.0](https://github.com/bulls-cows/monitor/compare/v1.0.3...v2.0.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* 强制使用项目 Token 初始化并移除项目 ID 兼容逻辑
+
+### Features
+
+* 强制使用项目 Token 初始化并移除项目 ID 兼容逻辑 ([ce0ade2](https://github.com/bulls-cows/monitor/commit/ce0ade2b53518e4c2bbd28faf693f01cff3ef700))
+* 支持随机 Token 初始化并兼容原有项目 ID ([89fae75](https://github.com/bulls-cows/monitor/commit/89fae75b1f7337307592a932526b698222cc09fb))
+
 ### [1.0.3](https://github.com/bulls-cows/monitor/compare/v1.0.2...v1.0.3) (2026-12-14)
 
 
