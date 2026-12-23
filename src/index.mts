@@ -23,8 +23,22 @@ import { generateRobustUserId } from "#utils/UserUtils";
 import type { ExportObj, ParamsAddBug, ParamsAddView, ParamsInitStore, Store } from "#types/index";
 
 const init = (settings: ParamsInitStore): void => {
+  const { projectToken, projectId, ...options } = settings;
+  const identifier = projectToken ?? projectId;
+  const value =
+    projectToken === undefined && typeof identifier === "string" && /^\d+$/.test(identifier)
+      ? Number(identifier)
+      : identifier;
+  if (
+    typeof value === "number"
+      ? !Number.isSafeInteger(value) || value <= 0
+      : typeof value !== "string" || !/^(bm_[a-f0-9]{48}|[\w-]+\.[\w-]+\.[\w-]+)$/.test(value)
+  ) {
+    throw new TypeError("BetterMonitor: invalid project identifier");
+  }
   const storeToUpdate: Partial<Store> = {
-    ...settings,
+    ...options,
+    projectId: value,
     getUserId: function () {
       if (typeof settings.getUserId === "function") {
         return settings.getUserId(generateRobustUserId);
@@ -58,14 +72,15 @@ const tryInitSettingAutomatically = () => {
     }
   }
   if (targetElem) {
+    const token = targetElem.getAttribute("data-project-token");
     const dataProjectId = targetElem.getAttribute("data-project-id");
     const dataView = targetElem.getAttribute("data-view");
     const dataApi = targetElem.getAttribute("data-api");
     const dataError = targetElem.getAttribute("data-error");
     const dataAction = targetElem.getAttribute("data-action");
-    if (dataProjectId) {
+    if (token !== null || dataProjectId) {
       init({
-        projectId: Number(dataProjectId || 0),
+        ...(token !== null ? { projectToken: token } : { projectId: dataProjectId || "" }),
         view: ![0, "0"].includes(dataView || ""),
         api: [1, "1"].includes(dataApi || ""),
         error: ![0, "0"].includes(dataError || ""),

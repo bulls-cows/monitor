@@ -221,9 +221,11 @@ export interface Store {
   getUserId: () => string;
 }
 
-export type ParamsInitStore = {
-  projectId: number | string;
-} & Pick<Partial<Store>, "debug" | "api" | "view" | "error" | "action" | "statistics" | "blackList"> & {
+export type ParamsInitStore = (
+  | { projectToken: string; projectId?: number | string }
+  | { projectToken?: never; projectId: number | string }
+) &
+  Pick<Partial<Store>, "debug" | "api" | "view" | "error" | "action" | "statistics" | "blackList"> & {
     getUserId?: (defaultStrategy: () => string) => string;
   };
 

@@ -19,7 +19,7 @@ export async function queryConfigData(): Promise<void> {
       return;
     }
 
-    const requestUrl = `${API_PREFIX}project/sdk-config?id=${projectId}&sdk=${sdk}`;
+    const requestUrl = `${API_PREFIX}project/sdk-config?id=${encodeURIComponent(projectId)}&sdk=${sdk}`;
     const res = await axiosRequest<BMResponseData<ConfigData>>(requestUrl, {
       method: "get",
       timeout: 60 * 1000,
