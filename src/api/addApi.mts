@@ -3,7 +3,7 @@ import { getStore, updateStore } from "#utils/StoreUtils";
 import { API_PREFIX } from "#utils/ConstantUtils";
 import { isString } from "#utils/TypeUtils";
 import { limitStringLength } from "#utils/StringUtils";
-import { getProjectId } from "#utils/ProjectIdUtils";
+import { getProjectToken, isProjectToken } from "#utils/ProjectTokenUtils";
 import type { RequestItemAddApi, RequestListData } from "#types/index";
 
 /**
@@ -14,8 +14,8 @@ export const addApis = async (): Promise<void> => {
 
   if (queuedApis.length === 0) return;
 
-  // 确保所有队列中的数据都有有效的 projectId
-  const validApis = queuedApis.filter((api) => api.pi !== undefined && api.pi !== null && api.pi !== "");
+  // 确保所有队列中的数据都有有效的 projectToken
+  const validApis = queuedApis.filter((api) => isProjectToken(api.pt));
   if (validApis.length === 0) {
     updateStore({ queuedApis: [] });
     return;
@@ -62,11 +62,11 @@ export const addApi = (params: RequestItemAddApi): void => {
   if (isApiBlacklisted(params.au)) return;
   const { queuedApis, sdk, fields } = getStore();
 
-  // 获取 projectId
-  const projectId = getProjectId();
-  if (!projectId) {
+  // 获取 projectToken
+  const projectToken = getProjectToken();
+  if (!projectToken) {
     // eslint-disable-next-line no-console
-    console.warn("BetterMonitor: Failed to get projectId, skip reporting");
+    console.warn("BetterMonitor: Failed to get projectToken, skip reporting");
     return;
   }
 
@@ -83,8 +83,8 @@ export const addApi = (params: RequestItemAddApi): void => {
     params.da = limitStringLength(params.da, Math.floor(params.da.length * ratio) - 1);
   }
 
-  // 设置 projectId 和 sdk
-  params.pi = projectId;
+  // 设置 projectToken 和 sdk
+  params.pt = projectToken;
   params.s = sdk;
 
   queuedApis.push(params);

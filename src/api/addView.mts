@@ -3,7 +3,7 @@ import { API_PREFIX } from "#utils/ConstantUtils";
 import { isString } from "#utils/TypeUtils";
 import { axiosRequest, sendBeacon } from "#utils/RequestUtils";
 import { limitStringLength } from "#utils/StringUtils";
-import { getProjectId } from "#utils/ProjectIdUtils";
+import { getProjectToken } from "#utils/ProjectTokenUtils";
 import type { RequestItemAddView } from "#types/index";
 
 /**
@@ -29,11 +29,11 @@ export const addView = (params: RequestItemAddView): void => {
     return;
   }
 
-  // 获取 projectId
-  const projectId = getProjectId();
-  if (!projectId) {
+  // 获取 projectToken
+  const projectToken = getProjectToken();
+  if (!projectToken) {
     // eslint-disable-next-line no-console
-    console.warn("BetterMonitor: Failed to get projectId, skip reporting");
+    console.warn("BetterMonitor: Failed to get projectToken, skip reporting");
     return;
   }
 
@@ -41,8 +41,8 @@ export const addView = (params: RequestItemAddView): void => {
   params.p = limitStringLength(params.p, fields.MAX_LENGTH_PAGE_URL);
   params.u = limitStringLength(params.u, fields.MAX_LENGTH_USER_ID);
 
-  // 设置 projectId 和 sdk
-  params.pi = projectId;
+  // 设置 projectToken 和 sdk
+  params.pt = projectToken;
   params.s = sdk;
 
   const requestUrl = `${API_PREFIX}view/addView`;

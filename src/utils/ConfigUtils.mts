@@ -1,7 +1,7 @@
 import { axiosRequest } from "#utils/RequestUtils";
 import { getStore, updateStore } from "#utils/StoreUtils";
 import { API_PREFIX } from "#utils/ConstantUtils";
-import { getProjectId } from "#utils/ProjectIdUtils";
+import { getProjectToken } from "#utils/ProjectTokenUtils";
 import type { BMResponseData, ConfigData } from "#types/index";
 
 export async function queryConfigData(): Promise<void> {
@@ -11,15 +11,15 @@ export async function queryConfigData(): Promise<void> {
       return;
     }
 
-    // 获取 projectId
-    const projectId = getProjectId();
-    if (!projectId) {
+    // 获取 projectToken
+    const projectToken = getProjectToken();
+    if (!projectToken) {
       // eslint-disable-next-line no-console
-      console.warn("BetterMonitor: Failed to get projectId, skip querying config");
+      console.warn("BetterMonitor: Failed to get projectToken, skip querying config");
       return;
     }
 
-    const requestUrl = `${API_PREFIX}project/sdk-config?id=${encodeURIComponent(projectId)}&sdk=${sdk}`;
+    const requestUrl = `${API_PREFIX}project/sdk-config?token=${encodeURIComponent(projectToken)}&sdk=${sdk}`;
     const res = await axiosRequest<BMResponseData<ConfigData>>(requestUrl, {
       method: "get",
       timeout: 60 * 1000,

@@ -3,7 +3,7 @@ import { getStore, updateStore } from "#utils/StoreUtils";
 import { API_PREFIX } from "#utils/ConstantUtils";
 import { isString } from "#utils/TypeUtils";
 import { limitStringLength, safeStringify } from "#utils/StringUtils";
-import { getProjectId } from "#utils/ProjectIdUtils";
+import { getProjectToken, isProjectToken } from "#utils/ProjectTokenUtils";
 import type { RequestItemAddAction, RequestListData } from "#types/index";
 
 let timerAddActions: number = 0;
@@ -21,10 +21,8 @@ const doAddActions = async (): Promise<void> => {
     return;
   }
 
-  // 确保所有队列中的数据都有有效的 projectId
-  const validActions = queuedActions.filter(
-    (action) => action.pi !== undefined && action.pi !== null && action.pi !== "",
-  );
+  // 确保所有队列中的数据都有有效的 projectToken
+  const validActions = queuedActions.filter((action) => isProjectToken(action.pt));
   if (validActions.length === 0) {
     updateStore({ queuedActions: [] });
     return;
@@ -100,11 +98,11 @@ export const addAction = (params: RequestItemAddAction, directly: boolean): void
     return;
   }
 
-  // 获取 projectId
-  const projectId = getProjectId();
-  if (!projectId) {
+  // 获取 projectToken
+  const projectToken = getProjectToken();
+  if (!projectToken) {
     // eslint-disable-next-line no-console
-    console.warn("BetterMonitor: Failed to get projectId, skip reporting");
+    console.warn("BetterMonitor: Failed to get projectToken, skip reporting");
     return;
   }
 
@@ -113,8 +111,8 @@ export const addAction = (params: RequestItemAddAction, directly: boolean): void
   params.p = limitStringLength(params.p, fields.MAX_LENGTH_ACTION);
   params.u = limitStringLength(params.u, fields.MAX_LENGTH_USER_ID);
 
-  // 设置 projectId 和 sdk
-  params.pi = projectId;
+  // 设置 projectToken 和 sdk
+  params.pt = projectToken;
   params.s = sdk;
 
   queuedActions.push(params);

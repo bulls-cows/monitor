@@ -90,7 +90,7 @@ export const initApiPlugin = () => {
 
         const { sdk } = getStore();
         addApi({
-          pi: "", // 临时值，addApi 内部会获取并替换
+          pt: "", // 临时值，addApi 内部会获取并替换
           s: sdk,
           t: meta.clientTime,
           pu: meta.pageUrl,

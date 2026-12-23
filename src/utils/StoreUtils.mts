@@ -5,8 +5,7 @@ import type { Store } from "#types/index";
 const store: Store = {
   sdk: buildVersion,
   debug: false,
-  // 项目id（支持数字或字符串 token）
-  projectId: 0,
+  projectToken: "",
   view: true,
   api: false,
   error: true,

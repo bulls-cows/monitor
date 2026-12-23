@@ -3,7 +3,7 @@ import { getStore } from "#utils/StoreUtils";
 import { API_PREFIX } from "#utils/ConstantUtils";
 import { isString } from "#utils/TypeUtils";
 import { limitStringLength } from "#utils/StringUtils";
-import { getProjectId } from "#utils/ProjectIdUtils";
+import { getProjectToken } from "#utils/ProjectTokenUtils";
 import type { RequestItemAddBug } from "#types/index";
 
 // 校验请求参数是否在黑名单中，如果返回false表示在黑名单中，不继续后续上报操作
@@ -54,18 +54,18 @@ export const addBug = (params: RequestItemAddBug): void => {
     params.so = limitStringLength(params.so, fields.MAX_LENGTH_JSON - params.s.length - params.ty.length);
   }
 
-  // 获取 projectId
-  const projectId = getProjectId();
-  if (!projectId) {
+  // 获取 projectToken
+  const projectToken = getProjectToken();
+  if (!projectToken) {
     // eslint-disable-next-line no-console
-    console.warn("BetterMonitor: Failed to get projectId, skip reporting");
+    console.warn("BetterMonitor: Failed to get projectToken, skip reporting");
     return;
   }
 
   // 构建完整的请求数据
   const requestData: RequestItemAddBug = {
     ...params,
-    pi: projectId,
+    pt: projectToken,
     s: sdk,
   };
 

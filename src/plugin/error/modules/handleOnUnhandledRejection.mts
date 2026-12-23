@@ -21,7 +21,7 @@ export const handlerFuncForJsUnhandledRejection = (e: PromiseRejectionEvent): bo
     const source = "";
 
     const requestData: RequestItemAddBug = {
-      pi: "", // 临时值，addBug 内部会获取并替换
+      pt: "", // 临时值，addBug 内部会获取并替换
       s: sdk,
       pu: location.href,
       m: message,

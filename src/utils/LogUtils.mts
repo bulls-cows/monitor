@@ -1,7 +1,7 @@
 import { getStore, getUserId } from "#utils/StoreUtils";
 import { addAction } from "#api/addAction";
 import { toDouble, safeStringify } from "#utils/StringUtils";
-import { getProjectId } from "#utils/ProjectIdUtils";
+import { getProjectToken } from "#utils/ProjectTokenUtils";
 import type { FuncLog, LogLevel, RequestItemAddAction } from "#types/index";
 
 const getLogTime = (date?: Date): string => {
@@ -54,11 +54,11 @@ const doLog: FuncLog = (() => {
     const userId = getUserId();
     const payload = safeStringify(args);
 
-    // 获取 projectId
-    const projectId = getProjectId();
-    if (!projectId) {
+    // 获取 projectToken
+    const projectToken = getProjectToken();
+    if (!projectToken) {
       // eslint-disable-next-line no-console
-      console.warn("BetterMonitor: Failed to get projectId, skip reporting");
+      console.warn("BetterMonitor: Failed to get projectToken, skip reporting");
       if (debug) {
         const color = getLogColorByLevel(level);
         return rawLog(`%c[${timeStr}]`, `color:${color};`, ...args);
@@ -67,7 +67,7 @@ const doLog: FuncLog = (() => {
     }
 
     const dataToAdd: RequestItemAddAction = {
-      pi: projectId,
+      pt: projectToken,
       s: sdk,
       pu: location.href,
       t: date.getTime(),
@@ -98,11 +98,11 @@ const doLogDirectly: FuncLog = (() => {
     const { sdk, debug } = getStore();
     const timeStr = getLogTime(date);
 
-    // 获取 projectId
-    const projectId = getProjectId();
-    if (!projectId) {
+    // 获取 projectToken
+    const projectToken = getProjectToken();
+    if (!projectToken) {
       // eslint-disable-next-line no-console
-      console.warn("BetterMonitor: Failed to get projectId, skip reporting");
+      console.warn("BetterMonitor: Failed to get projectToken, skip reporting");
       if (debug) {
         const color = getLogColorByLevel(level);
         return rawLog(`%c[${timeStr}]`, `color:${color};`, ...args);
@@ -111,7 +111,7 @@ const doLogDirectly: FuncLog = (() => {
     }
 
     const dataToAdd: RequestItemAddAction = {
-      pi: projectId,
+      pt: projectToken,
       s: sdk,
       pu: location.href,
       t: date.getTime(),

@@ -22,7 +22,7 @@ export const initViewPlugin = (): void => {
     const { sdk: s } = getStore();
     const userId = getUserId();
     addView({
-      pi: "", // 临时值，addView 内部会获取并替换
+      pt: "", // 临时值，addView 内部会获取并替换
       s,
       p: location.href,
       u: userId,
@@ -45,7 +45,7 @@ export const initViewPlugin = (): void => {
     const { sdk: s } = getStore();
     oldPushState.call(history, state, unused, url);
     addView({
-      pi: "", // 临时值，addView 内部会获取并替换
+      pt: "", // 临时值，addView 内部会获取并替换
       s,
       p: location.href,
       u: userId,

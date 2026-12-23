@@ -10,7 +10,7 @@ describe("XHR 请求体采集", () => {
 
   beforeAll(() => {
     XMLHttpRequest.prototype.send = nativeSend;
-    updateStore({ api: true, projectId: 1, queuedApis: [], getUserId: () => "test" });
+    updateStore({ api: true, projectToken: "bm_" + "a".repeat(48), queuedApis: [], getUserId: () => "test" });
     initApiPlugin();
   });
 

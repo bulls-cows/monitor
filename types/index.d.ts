@@ -23,8 +23,8 @@ export interface RequestListData<T> {
 }
 
 export interface RequestItemAddAction {
-  // projectId (支持 number 或 string token)
-  pi: number | string;
+  // projectToken
+  pt: string;
   // sdk
   s: string;
   // pageUrl
@@ -40,8 +40,8 @@ export interface RequestItemAddAction {
 }
 
 export interface RequestItemAddApi {
-  // projectId (支持 number 或 string token)
-  pi: number | string;
+  // projectToken
+  pt: string;
   // sdk
   s: string;
   // time
@@ -69,8 +69,8 @@ export interface RequestItemAddApi {
 }
 
 export interface RequestItemAddBug {
-  // projectId (支持 number 或 string token)
-  pi: number | string;
+  // projectToken
+  pt: string;
   // sdk
   s: string;
   // pageUrl
@@ -90,8 +90,8 @@ export interface RequestItemAddBug {
 }
 
 export interface RequestItemAddEvent {
-  // projectId (支持 number 或 string token)
-  pi: number | string;
+  // projectToken
+  pt: string;
   // sdk
   s: string;
   // pageUrl
@@ -105,8 +105,8 @@ export interface RequestItemAddEvent {
 }
 
 export interface RequestItemAddView {
-  // projectId (支持 number 或 string token)
-  pi: number | string;
+  // projectToken
+  pt: string;
   // sdk
   s: string;
   // pageUrl
@@ -195,8 +195,8 @@ export interface ConfigData {
 export interface Store {
   sdk: string;
   debug: boolean;
-  // projectId 支持数字或字符串 token
-  projectId: number | string;
+  // projectToken
+  projectToken: string;
   projectName: ConfigData["projectName"];
   originList: ConfigData["originList"];
   fields: ConfigData["fields"];
@@ -221,11 +221,10 @@ export interface Store {
   getUserId: () => string;
 }
 
-export type ParamsInitStore = (
-  | { projectToken: string; projectId?: number | string }
-  | { projectToken?: never; projectId: number | string }
-) &
-  Pick<Partial<Store>, "debug" | "api" | "view" | "error" | "action" | "statistics" | "blackList"> & {
+export type ParamsInitStore = { projectToken: string } & Pick<
+  Partial<Store>,
+  "debug" | "api" | "view" | "error" | "action" | "statistics" | "blackList"
+> & {
     getUserId?: (defaultStrategy: () => string) => string;
   };
 

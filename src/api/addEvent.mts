@@ -3,22 +3,22 @@ import { getStore } from "#utils/StoreUtils";
 import { limitStringLength } from "#utils/StringUtils";
 import { API_PREFIX } from "#utils/ConstantUtils";
 import { axiosRequest, sendBeacon } from "#utils/RequestUtils";
-import { getProjectId } from "#utils/ProjectIdUtils";
+import { getProjectToken } from "#utils/ProjectTokenUtils";
 
 export const addEvent = (name: string, payload?: object): void => {
   const { sdk, fields } = getStore();
 
-  // 获取 projectId
-  const projectId = getProjectId();
-  if (!projectId) {
+  // 获取 projectToken
+  const projectToken = getProjectToken();
+  if (!projectToken) {
     // eslint-disable-next-line no-console
-    console.warn("BetterMonitor: Failed to get projectId, skip reporting");
+    console.warn("BetterMonitor: Failed to get projectToken, skip reporting");
     return;
   }
 
   const requestData: RequestItemAddEvent = {
-    // projectId (支持 number 或 string token)
-    pi: projectId,
+    // projectToken
+    pt: projectToken,
     // sdk
     s: sdk,
     // pageUrl
