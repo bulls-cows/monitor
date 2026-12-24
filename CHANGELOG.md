@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.0.1](https://github.com/bulls-cows/monitor/compare/v2.0.0...v2.0.1) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* 仅接受以 m 开头的 23 位项目 Token
+
+### Features
+
+* 仅接受以 m 开头的 23 位项目 Token ([8ad4bf5](https://github.com/bulls-cows/monitor/commit/8ad4bf51b7376c2ca2ad9416f028bee61f553e0c))
+
 ## [2.0.0](https://github.com/bulls-cows/monitor/compare/v1.0.3...v2.0.0) (2026-12-23)
 
 
