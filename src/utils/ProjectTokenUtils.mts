@@ -1,7 +1,7 @@
 import { getStore } from "#utils/StoreUtils";
 
 export function isProjectToken(value: unknown): value is string {
-  return typeof value === "string" && /^(bm_[a-f0-9]{48}|[\w-]+\.[\w-]+\.[\w-]+)$/.test(value);
+  return typeof value === "string" && /^m[\w-]{22}$/.test(value);
 }
 
 export function getProjectToken(): string {

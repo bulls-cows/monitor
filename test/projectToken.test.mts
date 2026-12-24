@@ -6,7 +6,7 @@ const axiosRequest = jest
   .mockResolvedValue({ code: 500 });
 const sendBeacon = jest.fn<(url: string, body: string) => boolean>().mockReturnValue(true);
 jest.unstable_mockModule("#utils/RequestUtils", () => ({ axiosRequest, sendBeacon }));
-const token = "bm_" + "a".repeat(48);
+const shortToken = "mA-_" + "a".repeat(18) + "Q";
 const options = { view: false, api: false, action: false, error: false };
 
 beforeEach(async () => {
@@ -24,9 +24,15 @@ afterEach(() => {
 test.each([
   { projectId: 1 },
   { projectId: "1" },
-  { projectId: token },
+  { projectId: shortToken },
+  { projectToken: "bm_" + "a".repeat(48) },
+  { projectToken: "a.b.c" },
   { projectToken: "" },
   { projectToken: "123" },
+  { projectToken: shortToken.slice(0, -1) },
+  { projectToken: shortToken + "A" },
+  { projectToken: shortToken.replace("-", "+") },
+  { projectToken: shortToken.replace("m", "M") },
   { projectToken: 1 },
 ])("拒绝无效初始化 %j", async (input) => {
   const { default: monitor } = await import("#src/index");
@@ -36,7 +42,8 @@ test.each([
   expect(sendBeacon).not.toHaveBeenCalled();
 });
 
-test.each([token, "a.b.c"])("配置查询使用 token，事件使用 pt (%s)", async (projectToken) => {
+test("配置查询使用 token，事件使用 pt", async () => {
+  const projectToken = shortToken;
   const { default: monitor } = await import("#src/index");
   const settings = { ...options, projectToken, projectId: 123 };
   monitor.init(settings);
@@ -56,7 +63,7 @@ test.each([false, true])("脚本只读取 data-project-token，提供 Token %s",
   script.dataset.projectId = "123";
   script.dataset.view = "0";
   script.dataset.error = "0";
-  if (withToken) script.dataset.projectToken = token;
+  if (withToken) script.dataset.projectToken = shortToken;
   document.head.append(script);
   const { default: monitor } = await import("#src/index");
   monitor.addEvent("test");
