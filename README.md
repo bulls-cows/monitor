@@ -41,6 +41,8 @@
 
 ## 快速开始
 
+请将下方示例中的 `YOUR_PROJECT_TOKEN` 替换为你的项目令牌。令牌以小写 `m` 开头，后接 22 个字符，可使用英文字母、数字、下划线和连字符。格式不正确时，SDK 会在控制台输出警告并跳过初始化。
+
 ### 方式一：CDN 引入（推荐）
 
 ```html
@@ -54,20 +56,20 @@
 if ("BetterMonitor" in window) {
   // 初始化 SDK 参数
   window.BetterMonitor.init({
-    // 替换成你的项目ID，其他可配置参数见 API 文档
-    projectId: 999,
+    projectToken: "YOUR_PROJECT_TOKEN",
   });
 }
 ```
 
 **小技巧**
 
-如果你只需要上报 JavaScript 错误日志和访问统计数据，只需一行代码即可完成集成，不需要写 JavaScript 代码（SDK 在检测到 `data-project-id` 属性后会自动调用 `window.BetterMonitor.init` 方法进行初始化）：
+在脚本标签上设置 `data-project-token` 即可自动初始化，无需再调用 `init`。默认开启错误、访问和行为监控，关闭 API 监控。以下示例通过 `data-action="0"` 关闭行为监控，只上报 JavaScript 错误和访问统计数据。
 
 ```html
 <script
   crossorigin="anonymous"
-  data-project-id="<你的项目ID>"
+  data-project-token="YOUR_PROJECT_TOKEN"
+  data-action="0"
   src="https://cdn.orzzone.com/monitor/better-monitor/better-monitor.min.js">
 </script>
 ```
@@ -84,8 +86,7 @@ import BetterMonitor from "better-monitor";
 
 // 初始化 SDK 参数
 BetterMonitor.init({
-  // 替换成你的项目ID，其他可配置参数见 API 文档
-  projectId: 999,
+  projectToken: "YOUR_PROJECT_TOKEN",
 });
 ```
 
